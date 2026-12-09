@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: gramdrishti-live-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    plan: starter
+    disk:
+      name: gramdrishti-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GRAMDRISHTI_API_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: DATA_FILE
+        value: /var/data/gramdrishti.json
